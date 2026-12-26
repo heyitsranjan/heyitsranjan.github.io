@@ -1,0 +1,38 @@
+/* retro.css: the app's look. Printed-paper colours, hard black edges, offset shadows.
+   Colours and fonts are the tokens at the top of app.css; app.css also holds the layout. */
+:root h1{font:400 19px/1 var(--show);text-transform:uppercase;letter-spacing:.03em}:root h2{font:400 18px/1.1 var(--show);text-transform:uppercase;letter-spacing:.04em}
+:root h3{font:700 10.5px/1 var(--ui);text-transform:uppercase;letter-spacing:.12em;color:var(--ink);margin-top:12px;padding-bottom:6px;border-bottom:2px dashed var(--ink)}
+:root button,:root select,:root textarea,:root input,:root #edit input#ed-name{border-radius:0}
+:root textarea,:root #edit input#ed-name{border:2px solid var(--ink);background:#fff}
+:root button:hover{background:#ffe14d}:root button[aria-pressed=true]{background:var(--ink);color:#ffe14d}
+:root .tile,:root .sample,:root .chips button,:root #panel .wide,:root #edit .row>button,:root #edit .row>select,:root .pals button,:root dialog .row>button,:root dialog .row>select,:root dialog .body>button,:root .seg{background:var(--panel);box-shadow:inset 0 0 0 2px var(--ink)}
+:root .seg{border-radius:0;padding:3px}:root .seg button[aria-pressed=true]{background:var(--ink);color:#ffe14d;box-shadow:none}
+:root .tile:hover,:root .sample:hover,:root .chips button:hover,:root #panel .wide:hover,:root #edit .row>button:hover{background:#ffe14d}
+:root .sample[aria-pressed=true],:root .chips button[aria-pressed=true],:root .pals button[aria-pressed=true]{background:var(--ink);color:#ffe14d;box-shadow:inset 0 0 0 2px var(--ink)}
+:root button.primary,:root #panel .wide.primary,:root #edit .row>button.primary,:root dialog .row>button.primary{background:var(--accent);color:var(--on);font-weight:700;box-shadow:inset 0 0 0 2px var(--ink),3px 3px 0 var(--ink)}
+:root button.primary:hover{background:#ffe14d}:root button.primary:active{transform:translate(2px,2px);box-shadow:inset 0 0 0 2px var(--ink),1px 1px 0 var(--ink)}
+:root #top{background:var(--ink);color:var(--panel);border-bottom:3px solid var(--accent)}
+:root #actions button:not(.primary){background:none;color:var(--panel)}:root #actions button:not(.primary):hover{background:#ffffff1f;color:var(--panel)}
+:root #top .primary{box-shadow:3px 3px 0 #ffe14d}:root #top .primary:hover{background:#ff6a42}
+:root #tabs{background:var(--ink);border-right:0}:root #tabs button{color:#bdb5a2;text-transform:uppercase;letter-spacing:.04em}:root #tabs button:hover{background:#ffffff14;color:var(--panel)}
+:root #tabs button[aria-pressed=true]{background:var(--accent);color:var(--ink);box-shadow:none}
+:root #panel{border-right:2px solid var(--ink)}:root #side{border-left:2px solid var(--ink)}:root #layers{border-top:2px solid var(--ink)}:root #strip{border-top:2px solid var(--ink)}
+:root #stagebox{background-image:radial-gradient(#12111026 1.2px,transparent 1.4px);background-size:18px 18px}
+:root #layers header{border-bottom:2px solid var(--ink);margin-bottom:6px;padding-bottom:10px}:root #layerlist li{border-radius:0}:root #layerlist li:hover{background:var(--soft)}:root #layerlist li.on{background:#ffe14d}:root #layerlist .name canvas{border-radius:0;outline:1.5px solid var(--ink)}
+:root .slider output,:root #stripbar output{color:var(--ink);font-weight:700}
+:root #float{background:var(--ink);border-radius:0;box-shadow:4px 4px 0 var(--accent)}:root #float button{border-radius:0}:root #float button:hover{background:#ffffff24}:root #float .done{background:#ffe14d;color:var(--ink);font-weight:700}:root #float textarea{border-color:#ffe14d}
+:root #zoombar{border-radius:0;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+:root #slides button{border-radius:0}:root #slides span,:root .cell small,:root .cell .rm{border-radius:0}:root #slides [aria-current=true]{box-shadow:0 0 0 3px var(--ink),0 0 0 5px var(--accent)}
+:root .strip button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink),0 0 0 4px var(--accent)}
+:root #menu,:root dialog{border-radius:0;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}:root #menu button{border-radius:0}:root #toast{border-radius:0;box-shadow:4px 4px 0 var(--accent)}:root .warn{border-radius:0;background:#ffe14d;border:2px solid var(--ink)}
+@media (min-width:900px){
+  :root body{font-size:13px;grid-template-rows:44px minmax(0,1fr);grid-template-columns:64px 252px minmax(0,1fr) 272px}
+  :root button,:root select{min-height:30px;padding:0 10px;gap:6px}:root button.icon,:root #actions button.icon{width:30px;padding:0}
+  :root svg{width:16px;height:16px}:root #panel,:root #edit{padding:12px;gap:9px}:root .grid{gap:6px}
+  :root #tabs{padding:6px 5px;gap:3px}:root #tabs button{min-height:48px;padding:0;font-size:10px}
+  :root .slider{grid-template-columns:70px minmax(0,1fr) 38px;font-size:12px;margin:-3px 0}
+  :root .grip,:root #layerlist .name{min-height:38px;padding:0}:root #layerlist .name canvas{width:28px;height:28px}
+  :root #float button{width:32px;padding:0}:root #float .done{width:auto;padding:0 10px}
+  :root .cell .rm{width:24px;min-height:24px;padding:0}:root #slides button,:root .strip button,:root .cell>button:first-child{padding:0}:root .pals button{padding:3px;height:30px}:root .tile{padding:6px 3px}
+}
+@media (max-width:899px){:root #tabs button{font-size:10.5px;letter-spacing:-.03em}:root #panel{border-right:0}:root #side{border-left:0}}

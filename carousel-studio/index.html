@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carousel studio</title>
+<meta name="claude:search" content="An editor for seamless Instagram carousels, similar to SCRL. Upload photos, shuffle frames and stickers, crop and tone photos, rotate and resize on the canvas, drag layers to reorder them, and export up to 20 slides. It has a retro print look: cream paper, black outlines, orange and yellow. Panels sit around a wide canvas with a slide strip below. Every action is also a tool that an agent can call.">
+<meta name="description" content="Design seamless Instagram carousels of up to 20 slides in your browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Anton&family=Bricolage+Grotesque:wght@500;700;800&family=Caveat:wght@700&family=DM+Sans:wght@400;700&family=DM+Serif+Display&family=Fraunces:wght@400;700&family=Permanent+Marker&family=Space+Mono:wght@400;700&family=Syne:wght@400;700&display=swap">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/retro.css">
+</head>
+<body data-tab="photos">
+<header id="top"><h1>Carousel studio</h1><div id="actions"></div><claude-share></claude-share></header>
+<div id="menu" hidden></div>
+<nav id="tabs" aria-label="Panels"></nav>
+<section id="panel" aria-label="Add and style"></section>
+<main>
+  <div id="stagebox"><canvas id="stage" tabindex="0" aria-label="Carousel canvas. Use the layers list to select elements with a keyboard."></canvas><div id="float" role="toolbar" aria-label="Selected element" hidden></div><div id="zoombar"></div></div>
+  <div id="strip"><div id="stripbar" role="toolbar" aria-label="Slide actions"></div><div id="slides"></div></div>
+</main>
+<aside id="side">
+  <section id="edit" aria-label="Edit"></section>
+  <section id="layers" aria-label="Layers"><header><h2>Layers</h2><div id="scope" class="seg"></div></header><button type="button" id="pickall"></button><ul id="layerlist"></ul></section>
+</aside>
+<section id="chat" aria-label="AI designer"></section>
+<div id="toast" role="status" hidden></div>
+<dialog id="dialog" aria-label="Dialog"></dialog>
+<input type="file" id="file" hidden>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
