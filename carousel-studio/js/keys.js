@@ -9,7 +9,7 @@ import {$,h,toast,attempt,pickFiles,uploadAndPlace} from './dom.js';
 const mac=/Mac|iP(hone|ad)/.test(navigator.platform),MOD=mac?'⌘':'Ctrl';
 const typing=t=>t.isContentEditable||t.tagName==='TEXTAREA'||t.tagName==='INPUT'&&!/^(range|checkbox|color|radio|button|file)$/.test(t.type);
 const MARK='carousel-studio:copied';
-let copied=false,pasteWait;
+let copied=false,fresh=false,pasteWait;   // fresh: we just copied, and the clipboard still needs our mark
 
 export function selectAll(){
   const free=get().els.filter(e=>!e.hidden&&!e.locked),here=free.filter(e=>slideOf(e)===ui.slide),now=new Set(chosen().map(e=>e.id)),allHere=here.length&&here.every(e=>now.has(e.id));
@@ -44,7 +44,7 @@ addEventListener('keydown',e=>{
   if(e.defaultPrevented||e.isComposing||$('dialog').open||typing(e.target))return;
   const mod=e.ctrlKey||e.metaKey,k=e.key.toLowerCase(),onControl=/^(BUTTON|SELECT|INPUT|SUMMARY|A)$/.test(e.target.tagName);
   if(e.altKey&&!k.startsWith('arrow'))return;
-  if(mod&&(k==='c'||k==='x')){if(String(getSelection()))return;if(copy(k==='x')&&k==='x')e.preventDefault();return}
+  if(mod&&(k==='c'||k==='x')){fresh=!String(getSelection())&&copy(k==='x');return}     // no preventDefault: it would stop the copy or cut event that marks the clipboard
   if(mod&&k==='v'){clearTimeout(pasteWait);pasteWait=setTimeout(()=>{if(copied)paste()},120);return}     // for browsers that send no paste event here
   if(e.target.tagName==='SELECT'&&!mod)return;
   if(k.startsWith('arrow')){
@@ -56,7 +56,7 @@ addEventListener('keydown',e=>{
   e.preventDefault();act();
 });
 /* Marking the clipboard lets paste tell our own copy from a newer picture or text. */
-for(const t of['copy','cut'])addEventListener(t,e=>{if(typing(e.target)||String(getSelection())||!chosen().length&&t==='copy'||!copied)return;e.clipboardData?.setData('text/plain',MARK);e.preventDefault()});
+for(const t of['copy','cut'])addEventListener(t,e=>{if(!fresh||typing(e.target)||String(getSelection()))return;fresh=false;e.clipboardData?.setData('text/plain',MARK);e.preventDefault()});
 addEventListener('paste',e=>{
   if(typing(e.target)||$('dialog').open)return;clearTimeout(pasteWait);
   const f=[...e.clipboardData?.files||[]].filter(f=>f.type.startsWith('image/')),t=(e.clipboardData?.getData('text/plain')||'').trim();

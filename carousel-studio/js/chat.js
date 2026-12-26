@@ -1,5 +1,5 @@
 /* chat.js: the AI panel on the right. */
-import {get} from './store.js';
+import {get,subscribe,beforeLast,beforeUndo} from './store.js';
 import {PROVIDERS,ask,bestModel,inClaude,isKept,keyFor,models,pref,setKey,setPref} from './ai.js';
 import {note as logNote,sentence,finish} from './activity.js';
 import {btn,ibtn,run} from './ui.js';
@@ -57,9 +57,19 @@ async function go(){
   }catch(e){const stop=e.name==='AbortError';status.className='status'+(stop?'':' problem');status.textContent=stop?'Stopped.':e.message;if(!stop)logNote('ai_error',false,e.message);history.push({role:'user',text},{role:'assistant',text:stop?'(stopped by the person)':'(this did not finish)'});if(!stop){box.value=text;holder.append(btn('sliders','AI settings',()=>{setup=true;paint()}))}}
   finally{
     working=null;send.replaceChildren(icon('up'),'Send');box.disabled=false;status.classList.add('said');
-    if(changed&&JSON.stringify(get())!==before){const u=btn('undo','Undo these changes',()=>{run('undo');u.disabled=true;u.lastChild.textContent='Undone'});holder.append(u)}
+    if(changed&&JSON.stringify(get())!==before)holder.append(undoButton(before));
     down();if(document.body.classList.contains('chat')&&matchMedia('(pointer:fine)').matches)box.focus();
   }
+}
+/* Undo steps back one change at a time, so this only works while the answer's own change is the latest one. */
+function undoButton(before){
+  const after=JSON.stringify(get()),u=btn('undo','',()=>run('undo'));let undone=false;
+  const show=()=>{
+    const latest=beforeLast()===before&&JSON.stringify(get())===after;undone=!latest&&(undone||beforeUndo()===after);
+    u.disabled=!latest;u.lastChild.textContent=latest?'Undo these changes':undone?'Undone':'Changed since then';u.title=latest||undone?'':'To go back further, use Undo in the top bar';
+  };
+  const stop=subscribe(what=>{if(!log.contains(u))stop();else if(what==='state')show()});
+  show();return u;
 }
 const plain=t=>t.replace(/\*\*(.+?)\*\*/g,'$1').replace(/^#+\s*/gm,'').replace(/^[-*]\s+/gm,'• ');
 box.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();go()}});

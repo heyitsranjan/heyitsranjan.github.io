@@ -37,6 +37,8 @@ export function mutate(fn,tx=group){
 export function quiet(fn){fn(state);emit('state')}
 function swap(from,to){if(!from.length)return false;to.push(JSON.stringify(state));state=JSON.parse(from.pop());lastTx=null;if(!find(ui.sel))ui.sel=null;ui.many=ui.many.filter(find);if(ui.many.length<2){ui.sel=ui.sel||ui.many[0]||null;ui.many=[]}emit('state');return true}
 export const undo=()=>swap(past,future),redo=()=>swap(future,past);
+/* The project as it was before the latest change, and as it was before the latest undo. */
+export const beforeLast=()=>past.at(-1),beforeUndo=()=>future.at(-1);
 export const canUndo=()=>past.length>0,canRedo=()=>future.length>0;
 export function replaceState(s){state=s;past=[];future=[];lastTx=null;ui.sel=null;ui.many=[];emit('state')}
 export function select(id){if(ui.sel===id&&!ui.many.length)return;ui.sel=id;ui.many=[];ui.adjust=false;emit('select')}
